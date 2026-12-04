@@ -110,6 +110,11 @@ public class TargetUi : MonoBehaviour
             //ScaleSpeedLine();
         }
 
+        //if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        //{
+        //    ScaleSpeedLine();
+        //}
+
         timeCount += Time.deltaTime;
         if (timeCount >= 1.2f)
         {
@@ -124,7 +129,7 @@ public class TargetUi : MonoBehaviour
     {
         timeCount = 0;
         maskObject.transform.position = startPostion.transform.position;
-        //ScaleSpeedLine();
+        ScaleSpeedLine();
     }
 
     private void OnDisable()
@@ -132,6 +137,9 @@ public class TargetUi : MonoBehaviour
         timeCount = 0;
     }
 
+    /// <summary>
+    /// ターゲットUIにトゲトゲが出るアニメーション
+    /// </summary>
     public void TargetUiAnim()
     {
         //オブジェクトを見えるようにする
@@ -180,6 +188,9 @@ public class TargetUi : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// AやDを押した時にターゲットUIが切り替わるアニメーション
+    /// </summary>
     public void SwitchTarget()
     {
         Sequence seq = DOTween.Sequence();
@@ -193,6 +204,9 @@ public class TargetUi : MonoBehaviour
         seq.Join(this.transform.DOMoveY(enemyPos[enemyPosIndex].transform.position.y, 0.2f));
     }
 
+    /// <summary>
+    /// ターゲットUIが始まった時に呼ばれてスピードラインを出す。
+    /// </summary>
     public void ScaleSpeedLine()
     {
         //インスタンスを生成
@@ -221,19 +235,45 @@ public class TargetUi : MonoBehaviour
         {
             obj.SetActive(false);
         }
+        //マスクオブジェクトを小さくする
+        maskObject.gameObject.transform.DOScale(0.01f, 0.4f);
 
+        Sequence masterSequence = DOTween.Sequence();
+        masterSequence.SetLink(insObj);
 
-        for(int i = 0;i < lineImageTriangle.Count; i++)
+        for (int i = 0;i < lineImageTriangle.Count; i++)
         {
+            var sequence = DOTween.Sequence();
             int lineIndex = i;
             RectTransform frontTransform = lineImageTriangle[lineIndex].GetComponent<RectTransform>();
-            frontTransform.DOScaleY(4f, 1f).OnComplete(() =>
-            {
-                RectTransform rearTransform = lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
-                rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
-                lineImageTriangleBack[lineIndex].SetActive(true);
-                frontTransform.pivot = new Vector2(0.5f, 1f);
-            });
+            //-----------------------------------------------
+            RectTransform rearTransform = lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
+            rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
+            sequence.Append(frontTransform.DOScaleY(4f, 0.3f).OnComplete(() => lineImageTriangleBack[lineIndex].SetActive(true)));
+            sequence.Append(frontTransform.DOScaleY(0f, 0.3f));
+            sequence.Join(frontTransform.DOScaleX(0f, 0.3f));
+            sequence.Join(frontTransform.DOMove(insObj.transform.position, 0.3f));
+            sequence.Play();
+            masterSequence.Join(sequence);
+            //frontTransform.DOScaleY(4f, 1f).OnComplete(() =>
+            //{
+            //    RectTransform rearTransform = lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
+            //    rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
+            //    lineImageTriangleBack[lineIndex].SetActive(true);
+            //    frontTransform.DOScaleY(0.3f, 1f);
+            //    frontTransform.DOScaleX(0.3f, 1f);
+            //    frontTransform.DOMove(insObj.transform.position, 1f);
+            //    //frontTransform.pivot = new Vector2(0.5f, 1f);
+            //});
         }
+
+        masterSequence.Append(maskObject.transform.DOScale(maskNomalScale.transform.localScale, 0.4f));
+        masterSequence.OnComplete(() =>
+        {
+            if (insObj != null)
+            {
+                Destroy(insObj);
+            }
+        });
     }
 }

@@ -1733,7 +1733,7 @@ Transform:
   m_GameObject: {fileID: 508949274}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.22417, y: -0.38699996, z: -0.33878016}
+  m_LocalPosition: {x: 1.193, y: -0.352, z: -0.097}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2311,7 +2311,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &824561797
 Transform:
   m_ObjectHideFlags: 0
@@ -2365,7 +2365,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionUIMove
   UITime: 0.25
-  nowPlayer: {fileID: 0}
+  nowPlayer: {fileID: 685613416}
+  canvas: {fileID: 0}
+  personaMenuBackGround1: {fileID: 0}
+  personaMenuBackGround2: {fileID: 0}
+  personaMenuTextBackGround: {fileID: 0}
 --- !u!1 &850359692
 GameObject:
   m_ObjectHideFlags: 0
@@ -3661,7 +3665,7 @@ Transform:
   m_GameObject: {fileID: 1254540167}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.53716993, y: 0.0010000467, z: -0.34878016}
+  m_LocalPosition: {x: 0.483, y: 0.06, z: -0.127}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
