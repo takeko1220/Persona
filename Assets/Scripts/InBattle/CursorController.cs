@@ -31,9 +31,14 @@ public class CursorController : MonoBehaviour
     {
         if (!_isInitialized) return;
 
+
         _timer = 0;
-        //ScaleSpeedLine();
-        MoveTo(_targetSelectManager.GetCurrentTargetTransform());
+
+        Transform target = _targetSelectManager.GetCurrentTargetTransform();
+        if (target == null) return;
+
+        MoveTo(target);
+        ScaleSpeedLine(target);
 
         maskObject.transform.localPosition = Vector3.zero;
 
@@ -184,43 +189,55 @@ public class CursorController : MonoBehaviour
         seq.Join(transform.DOMoveY(target.transform.position.y, 0.2f));
     }
 
-    public void ScaleSpeedLine(Transform target)
+    private void ScaleSpeedLine(Transform target)
     {
-        //インスタンスを生成
+        if (target == null) return;
+
+        // インスタンスを生成
         GameObject insObj = Instantiate(lineImage);
         insObj.transform.SetParent(canvas, false);
 
         RectTransform rectTransform = insObj.GetComponent<RectTransform>();
-        //ここで位置の変更
-        Vector2 screenPos = Camera.main.WorldToScreenPoint(target.transform.position);
+
+        // 渡された対象のワールド座標をスクリーン座標に変換
+        Vector2 screenPos = Camera.main.WorldToScreenPoint(target.position);
         rectTransform.position = screenPos;
 
         rectTransform.localScale = Vector3.one;
 
         List<GameObject> lineImageTriangle = new List<GameObject>();
-        List<GameObject> lineImageTriangleBack = new List<GameObject>();//メインで使うリスト
-        //出した線を取得、初期化
+        List<GameObject> lineImageTriangleBack = new List<GameObject>();
+
+        // 出した線を取得、初期化
         for (int i = 0; i < insObj.transform.childCount; i++)
         {
             lineImageTriangle.Add(insObj.transform.GetChild(i).gameObject);
         }
+
         for (int i = 0; i < lineImageTriangle.Count; i++)
         {
-            lineImageTriangleBack.Add(lineImageTriangle[i].transform.GetChild(0).gameObject);
+            lineImageTriangleBack.Add(
+                lineImageTriangle[i].transform.GetChild(0).gameObject
+            );
         }
+
         foreach (GameObject obj in lineImageTriangleBack)
         {
             obj.SetActive(false);
         }
 
-
         for (int i = 0; i < lineImageTriangle.Count; i++)
         {
             int lineIndex = i;
-            RectTransform frontTransform = lineImageTriangle[lineIndex].GetComponent<RectTransform>();
+
+            RectTransform frontTransform =
+                lineImageTriangle[lineIndex].GetComponent<RectTransform>();
+
             frontTransform.DOScaleY(4f, 1f).OnComplete(() =>
             {
-                RectTransform rearTransform = lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
+                RectTransform rearTransform =
+                    lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
+
                 rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
                 lineImageTriangleBack[lineIndex].SetActive(true);
                 frontTransform.pivot = new Vector2(0.5f, 1f);

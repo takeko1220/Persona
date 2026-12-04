@@ -45,6 +45,7 @@ public class BattleManager : MonoBehaviour
         //仮処理 登録済みUnitにデータベースからデータを持ってきて初期化
         foreach (var value in FightingUnits)
         {
+            if (GameManager.Instance == null) return;
             value.Initialize(GameManager.Instance.BattleDatabase.UnitDatabase.GetUnitData(value._initialId));
         }
 
