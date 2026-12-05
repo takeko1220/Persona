@@ -1,0 +1,47 @@
+{
+    "units":[
+    {
+        "unitId": 0,
+        "unitName": "主人公",
+        "initialLevel": 1,
+
+        "maxHp": 100,
+        "maxSp": 50,
+
+        "power": 69,
+        "magic":61,
+        "defence":59,
+        "speed":16,
+        "luck": 51
+
+    },
+    {
+        "unitId": 1,
+        "unitName": "Pixie",
+        "initialLevel": 10,
+
+        "maxHp": 20,
+        "maxSp": 30,
+
+        "power": 20,
+        "magic":20,
+        "defence":20,
+        "speed":20,
+        "luck": 20
+    },
+    {
+        "unitId": 2,
+        "unitName": "JackFrost",
+        "initialLevel": 10,
+
+        "maxHp": 1,
+        "maxSp": 999,
+
+        "power": 5,
+        "magic":40,
+        "defence":10,
+        "speed":30,
+        "luck": 35
+    }
+]
+}

@@ -37,6 +37,8 @@ public class TargetUi : MonoBehaviour
         nomalScale = this.gameObject.transform.localScale;
         maskNomalScale = maskObject.transform.localScale;
         enemyPosIndex = (int)enemyPos.Count / 2;
+
+        Debug.Log(maskObject);
     }
 
     void Start()
