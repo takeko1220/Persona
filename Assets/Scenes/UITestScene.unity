@@ -5920,6 +5920,50 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: canvas
+      value: 
+      objectReference: {fileID: 263886995}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: lineImage
+      value: 
+      objectReference: {fileID: 4521480599340654912, guid: f5506ee18b5d69f4f9c61586f2216079, type: 3}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: startPostion
+      value: 
+      objectReference: {fileID: 4071145508596827203}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: enemyPos.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: 'enemyPos.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1929060411}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: 'enemyPos.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1950841084}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: 'enemyPos.Array.data[2]'
+      value: 
+      objectReference: {fileID: 615822937}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: movePosition.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: 'movePosition.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4071145508596827206}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: 'movePosition.Array.data[1]'
+      value: 
+      objectReference: {fileID: 4071145508596827205}
+    - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+      propertyPath: 'movePosition.Array.data[2]'
+      value: 
+      objectReference: {fileID: 4071145508596827204}
     - target: {fileID: 5481136888223003918, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
       propertyPath: m_Name
       value: TargetUiRoot
@@ -5988,6 +6032,26 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1349760429}
   m_SourcePrefab: {fileID: 100100000, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+--- !u!1 &4071145508596827203 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 560108839746841750, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+  m_PrefabInstance: {fileID: 4071145508596827202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4071145508596827204 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3733504002911357051, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+  m_PrefabInstance: {fileID: 4071145508596827202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4071145508596827205 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4826346951712488864, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+  m_PrefabInstance: {fileID: 4071145508596827202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4071145508596827206 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1694809190326125174, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
+  m_PrefabInstance: {fileID: 4071145508596827202}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

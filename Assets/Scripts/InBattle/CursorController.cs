@@ -20,6 +20,8 @@ public class CursorController : MonoBehaviour
     private bool _isInitialized = false;
 
     [SerializeField] private GameObject lineImage;
+    [SerializeField] private GameObject maskNomalScale;
+
     [SerializeField] private Transform canvas;
 
     private void Awake()
@@ -31,9 +33,14 @@ public class CursorController : MonoBehaviour
     {
         if (!_isInitialized) return;
 
+
         _timer = 0;
-        //ScaleSpeedLine();
-        MoveTo(_targetSelectManager.GetCurrentTargetTransform());
+
+        Transform target = _targetSelectManager.GetCurrentTargetTransform();
+        if (target == null) return;
+
+        MoveTo(target);
+        ScaleSpeedLine(target);
 
         maskObject.transform.localPosition = Vector3.zero;
 
@@ -171,10 +178,10 @@ public class CursorController : MonoBehaviour
 
     public void MoveTo(Transform target)
     {
-        //ResetTargetUiAnim();
+        ResetTargetUiAnim();
 
         Sequence seq = DOTween.Sequence();
-        //maskObject.transform.localPosition = Vector3.zero;
+        maskObject.transform.localPosition = Vector3.zero;
         seq.Append(transform.DOScale(new Vector3(0.05f, 0.05f, 0f), 0.1f).SetRelative()
             .OnComplete(() => transform.DOScale(new Vector3(-0.05f, -0.05f, 0f), 0.1f).SetRelative().SetDelay(0.5f)));
         seq.Join(maskObject.transform.DOScale(new Vector3(0.06f, 0.06f, 0f), 0.1f).SetRelative()
@@ -184,47 +191,80 @@ public class CursorController : MonoBehaviour
         seq.Join(transform.DOMoveY(target.transform.position.y, 0.2f));
     }
 
-    public void ScaleSpeedLine(Transform target)
+    private void ScaleSpeedLine(Transform target)
     {
-        //インスタンスを生成
+        if (target == null) return;
+
+        // インスタンスを生成
         GameObject insObj = Instantiate(lineImage);
         insObj.transform.SetParent(canvas, false);
 
         RectTransform rectTransform = insObj.GetComponent<RectTransform>();
-        //ここで位置の変更
-        Vector2 screenPos = Camera.main.WorldToScreenPoint(target.transform.position);
+
+        // 渡された対象の位置に配置
+        Vector2 screenPos = Camera.main.WorldToScreenPoint(target.position);
         rectTransform.position = screenPos;
 
         rectTransform.localScale = Vector3.one;
 
         List<GameObject> lineImageTriangle = new List<GameObject>();
-        List<GameObject> lineImageTriangleBack = new List<GameObject>();//メインで使うリスト
-        //出した線を取得、初期化
+        List<GameObject> lineImageTriangleBack = new List<GameObject>();
+
+        // 出した線を取得
         for (int i = 0; i < insObj.transform.childCount; i++)
         {
             lineImageTriangle.Add(insObj.transform.GetChild(i).gameObject);
         }
+
         for (int i = 0; i < lineImageTriangle.Count; i++)
         {
-            lineImageTriangleBack.Add(lineImageTriangle[i].transform.GetChild(0).gameObject);
+            lineImageTriangleBack.Add(
+                lineImageTriangle[i].transform.GetChild(0).gameObject
+            );
         }
+
         foreach (GameObject obj in lineImageTriangleBack)
         {
             obj.SetActive(false);
         }
 
+        // マスクオブジェクトを小さくする
+        maskObject.transform.DOScale(0.01f, 0.4f);
+
+        Sequence masterSequence = DOTween.Sequence();
+        masterSequence.SetLink(insObj);
 
         for (int i = 0; i < lineImageTriangle.Count; i++)
         {
+            var sequence = DOTween.Sequence();
             int lineIndex = i;
-            RectTransform frontTransform = lineImageTriangle[lineIndex].GetComponent<RectTransform>();
-            frontTransform.DOScaleY(4f, 1f).OnComplete(() =>
-            {
-                RectTransform rearTransform = lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
-                rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
-                lineImageTriangleBack[lineIndex].SetActive(true);
-                frontTransform.pivot = new Vector2(0.5f, 1f);
-            });
+
+            RectTransform frontTransform =
+                lineImageTriangle[lineIndex].GetComponent<RectTransform>();
+
+            RectTransform rearTransform =
+                lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
+
+            rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
+
+            sequence.Append(
+                frontTransform.DOScaleY(4f, 0.3f)
+                    .OnComplete(() => lineImageTriangleBack[lineIndex].SetActive(true))
+            );
+
+            sequence.Append(frontTransform.DOScaleY(0f, 0.3f));
+            sequence.Join(frontTransform.DOScaleX(0f, 0.3f));
+            sequence.Join(frontTransform.DOMove(insObj.transform.position, 0.3f));
+
+            sequence.Play();
+            masterSequence.Join(sequence);
         }
+
+        // マスクのサイズを元に戻す
+        masterSequence.Append(
+            maskObject.transform.DOScale(
+                maskNomalScale.transform.localScale, 0.4f
+            )
+        );
     }
 }

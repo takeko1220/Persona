@@ -3,10 +3,7 @@ using System.Collections.Generic;
 
 public class ActionExecutor : MonoBehaviour
 {
-    private bool _isWeak = false;
-    private bool _isCritical = false;
-    private bool _isTechnical = false;
-    private int _batonTouchCount = 0;
+    [SerializeField] TurnManager _turnManager;
 
     /// <summary>
     /// ó‚¯æ‚Á‚½ActionData‚É‚æ‚Á‚Äs“®‚ğ‚·‚éŠÖ”‚ğ‘I‘ğ‚·‚é
