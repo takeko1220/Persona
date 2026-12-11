@@ -198,7 +198,6 @@ public class TargetUi : MonoBehaviour
     {
         this.transform.localScale = nomalScale;
         maskObject.transform.localScale = maskNomalScale;
-        //
         Sequence seq = DOTween.Sequence();
         //maskObject.transform.localPosition = Vector3.zero;
         //seq.Append(this.transform.DOScale(new Vector3(0.05f, 0.05f, 0f), 0.1f).SetRelative()
