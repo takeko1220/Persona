@@ -1525,6 +1525,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1287257659}
     - target: {fileID: 5218791100083689252, guid: 5c4ca8d626d4c904c8a6814c33fe9d9b, type: 3}
+      propertyPath: maskNomalScale
+      value: 
+      objectReference: {fileID: 6285303405759526684}
+    - target: {fileID: 5218791100083689252, guid: 5c4ca8d626d4c904c8a6814c33fe9d9b, type: 3}
       propertyPath: _targetSelectManager
       value: 
       objectReference: {fileID: 2065724814}
@@ -1537,6 +1541,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c4ca8d626d4c904c8a6814c33fe9d9b, type: 3}
+--- !u!1 &6285303405759526684 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1208036264326028053, guid: 5c4ca8d626d4c904c8a6814c33fe9d9b, type: 3}
+  m_PrefabInstance: {fileID: 6285303405759526683}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
