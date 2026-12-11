@@ -5931,7 +5931,7 @@ PrefabInstance:
     - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
       propertyPath: startPostion
       value: 
-      objectReference: {fileID: 4071145508596827203}
+      objectReference: {fileID: 243801038}
     - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
       propertyPath: enemyPos.Array.size
       value: 3
@@ -5955,15 +5955,15 @@ PrefabInstance:
     - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
       propertyPath: 'movePosition.Array.data[0]'
       value: 
-      objectReference: {fileID: 4071145508596827206}
+      objectReference: {fileID: 65563922}
     - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
       propertyPath: 'movePosition.Array.data[1]'
       value: 
-      objectReference: {fileID: 4071145508596827205}
+      objectReference: {fileID: 1325105076}
     - target: {fileID: -3766521030559729752, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
       propertyPath: 'movePosition.Array.data[2]'
       value: 
-      objectReference: {fileID: 4071145508596827204}
+      objectReference: {fileID: 162144402}
     - target: {fileID: 5481136888223003918, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
       propertyPath: m_Name
       value: TargetUiRoot
@@ -6032,26 +6032,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1349760429}
   m_SourcePrefab: {fileID: 100100000, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
---- !u!1 &4071145508596827203 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 560108839746841750, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
-  m_PrefabInstance: {fileID: 4071145508596827202}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &4071145508596827204 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3733504002911357051, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
-  m_PrefabInstance: {fileID: 4071145508596827202}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &4071145508596827205 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4826346951712488864, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
-  m_PrefabInstance: {fileID: 4071145508596827202}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &4071145508596827206 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1694809190326125174, guid: e5e34fc8ca19f1840be3c02cab37a69b, type: 3}
-  m_PrefabInstance: {fileID: 4071145508596827202}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
