@@ -5,6 +5,11 @@ using UnityEngine.InputSystem;
 
 public class TargetUi : MonoBehaviour
 {
+
+
+    //最新版☆
+
+
     List<GameObject> rootObject = new List<GameObject>();
     List<GameObject> frontRed = new List<GameObject>();
     List<GameObject> frontCyan = new List<GameObject>();
@@ -16,8 +21,8 @@ public class TargetUi : MonoBehaviour
     float timeCount = 0;
 
     int positionIndex = 0;
-    GameObject nomalScale;
-    GameObject maskNomalScale;
+    Vector3 nomalScale;
+    Vector3 maskNomalScale;
 
     [SerializeField] private GameObject lineImage;
     [SerializeField] private Transform canvas;
@@ -29,8 +34,8 @@ public class TargetUi : MonoBehaviour
     private void Awake()
     {
         maskObject = transform.Find("Target_Mask").gameObject;
-        nomalScale = this.gameObject;
-        maskNomalScale = maskObject;
+        nomalScale = this.gameObject.transform.localScale;
+        maskNomalScale = maskObject.transform.localScale;
         enemyPosIndex = (int)enemyPos.Count / 2;
 
         Debug.Log(maskObject);
@@ -99,6 +104,7 @@ public class TargetUi : MonoBehaviour
                 enemyPosIndex--;
             }
             Debug.Log("a");
+            maskObject.transform.position = startPostion.transform.position;
             SwitchTarget();
         }
         if (Keyboard.current.dKey.wasPressedThisFrame)
@@ -108,8 +114,8 @@ public class TargetUi : MonoBehaviour
                 enemyPosIndex++;
             }
             Debug.Log("d");
+            maskObject.transform.position = startPostion.transform.position;
             SwitchTarget();
-            //ScaleSpeedLine();
         }
 
         timeCount += Time.deltaTime;
@@ -126,7 +132,7 @@ public class TargetUi : MonoBehaviour
     {
         timeCount = 0;
         maskObject.transform.position = startPostion.transform.position;
-        //ScaleSpeedLine();
+        ScaleSpeedLine();
     }
 
     private void OnDisable()
@@ -134,6 +140,9 @@ public class TargetUi : MonoBehaviour
         timeCount = 0;
     }
 
+    /// <summary>
+    /// ターゲットUIにトゲトゲが出るアニメーション
+    /// </summary>
     public void TargetUiAnim()
     {
         //オブジェクトを見えるようにする
@@ -182,19 +191,46 @@ public class TargetUi : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// AやDを押した時にターゲットUIが切り替わるアニメーション
+    /// </summary>
     public void SwitchTarget()
     {
+        this.transform.localScale = nomalScale;
+        maskObject.transform.localScale = maskNomalScale;
         Sequence seq = DOTween.Sequence();
-        maskObject.transform.localPosition = Vector3.zero;
-        seq.Append(this.transform.DOScale(new Vector3(0.05f, 0.05f, 0f), 0.1f).SetRelative()
-            .OnComplete(() => this.transform.DOScale(new Vector3(-0.05f, -0.05f, 0f), 0.1f).SetRelative().SetDelay(0.5f)));
-        seq.Join(maskObject.transform.DOScale(new Vector3(0.06f, 0.06f, 0f), 0.1f).SetRelative()
-            .OnComplete(() => maskObject.transform.DOScale(new Vector3(-0.06f, -0.06f, 0f), 0.1f).SetRelative()));
+        //maskObject.transform.localPosition = Vector3.zero;
+        //seq.Append(this.transform.DOScale(new Vector3(0.05f, 0.05f, 0f), 0.1f).SetRelative()
+        //    .OnComplete(() => this.transform.DOScale(new Vector3(-0.05f, -0.05f, 0f), 0.1f).SetRelative().SetDelay(0.5f)));
+        //seq.Join(maskObject.transform.DOScale(new Vector3(0.06f, 0.06f, 0f), 0.1f).SetRelative()
+        //    .OnComplete(() => maskObject.transform.DOScale(new Vector3(-0.06f, -0.06f, 0f), 0.1f).SetRelative()));
 
+        //seq.Append(this.transform.DOMoveX(enemyPos[enemyPosIndex].transform.position.x, 0.2f));
+        //seq.Join(this.transform.DOMoveY(enemyPos[enemyPosIndex].transform.position.y, 0.2f));
+
+        //maskObject.transform.localScale = maskNomalScale.transform.localScale;
+
+
+
+        Vector3 targetScaleUp = nomalScale + new Vector3(0.5f, 0.5f, 0f);
+        seq.Append(this.transform.DOScale(targetScaleUp, 0.1f)
+            .OnComplete(() => this.transform.DOScale(nomalScale, 0.1f).SetDelay(0.3f)));
+
+        // マスクのスケール変化
+        Vector3 maskTargetUp = maskNomalScale + new Vector3(0.05f, 0.05f, 0f);
+        seq.Join(maskObject.transform.DOScale(maskTargetUp, 0.1f)
+            .OnComplete(() => maskObject.transform.DOScale(maskNomalScale, 0.1f).SetDelay(0.3f)));
+
+        // 移動処理
         seq.Append(this.transform.DOMoveX(enemyPos[enemyPosIndex].transform.position.x, 0.2f));
         seq.Join(this.transform.DOMoveY(enemyPos[enemyPosIndex].transform.position.y, 0.2f));
+
+        //maskObject.transform.localScale = maskNomalScale.transform.localScale;
     }
 
+    /// <summary>
+    /// ターゲットUIが始まった時に呼ばれてスピードラインを出す。
+    /// </summary>
     public void ScaleSpeedLine()
     {
         //インスタンスを生成
@@ -223,19 +259,45 @@ public class TargetUi : MonoBehaviour
         {
             obj.SetActive(false);
         }
+        //マスクオブジェクトを小さくする
+        maskObject.gameObject.transform.DOScale(0.01f, 0.4f);
 
+        Sequence masterSequence = DOTween.Sequence();
+        masterSequence.SetLink(insObj);
 
-        for(int i = 0;i < lineImageTriangle.Count; i++)
+        for (int i = 0;i < lineImageTriangle.Count; i++)
         {
+            var sequence = DOTween.Sequence();
             int lineIndex = i;
             RectTransform frontTransform = lineImageTriangle[lineIndex].GetComponent<RectTransform>();
-            frontTransform.DOScaleY(4f, 1f).OnComplete(() =>
-            {
-                RectTransform rearTransform = lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
-                rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
-                lineImageTriangleBack[lineIndex].SetActive(true);
-                frontTransform.pivot = new Vector2(0.5f, 1f);
-            });
+            //-----------------------------------------------
+            RectTransform rearTransform = lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
+            rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
+            sequence.Append(frontTransform.DOScaleY(4f, 0.3f).OnComplete(() => lineImageTriangleBack[lineIndex].SetActive(true)));
+            sequence.Append(frontTransform.DOScaleY(0f, 0.3f));
+            sequence.Join(frontTransform.DOScaleX(0f, 0.3f));
+            sequence.Join(frontTransform.DOMove(insObj.transform.position, 0.3f));
+            sequence.Play();
+            masterSequence.Join(sequence);
+            //frontTransform.DOScaleY(4f, 1f).OnComplete(() =>
+            //{
+            //    RectTransform rearTransform = lineImageTriangleBack[lineIndex].GetComponent<RectTransform>();
+            //    rearTransform.localScale = new Vector3(1f, 0.3f, 1f);
+            //    lineImageTriangleBack[lineIndex].SetActive(true);
+            //    frontTransform.DOScaleY(0.3f, 1f);
+            //    frontTransform.DOScaleX(0.3f, 1f);
+            //    frontTransform.DOMove(insObj.transform.position, 1f);
+            //    //frontTransform.pivot = new Vector2(0.5f, 1f);
+            //});
         }
+
+        masterSequence.Append(maskObject.transform.DOScale(maskNomalScale, 0.4f));
+        masterSequence.OnComplete(() =>
+        {
+            if (insObj != null)
+            {
+                Destroy(insObj);
+            }
+        });
     }
 }

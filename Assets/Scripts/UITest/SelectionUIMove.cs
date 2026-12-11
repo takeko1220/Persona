@@ -5,7 +5,12 @@ using UnityEngine;
 public class SelectionUIMove : MonoBehaviour
 {
     [SerializeField]private float UITime = 0.25f;
-    [SerializeField] private GameObject nowPlayer;
+    public GameObject nowPlayer;
+
+    [SerializeField] private Transform canvas;
+    [SerializeField] private GameObject personaMenuBackGround1;
+    [SerializeField] private GameObject personaMenuBackGround2;
+    [SerializeField] private GameObject personaMenuTextBackGround;
     private void Awake()
     {
         //Vector3 plaeyr = Camera.main.transform.position;
@@ -82,7 +87,7 @@ public class SelectionUIMove : MonoBehaviour
         spaceKeyObject.gameObject.transform.Translate(1f, 1f, 0f);
         swordObject.gameObject.transform.Translate(1f, 0f, 0f);
 
-        //初期位置に戻る(0.5秒)
+        //初期位置に戻る
         //order
         tKeyObject.gameObject.transform.DOMove(objectPosition["tKey"], UITime);
         orderObject.gameObject.transform.DOMove(objectPosition["order"], UITime);
@@ -103,5 +108,14 @@ public class SelectionUIMove : MonoBehaviour
         swordObject.gameObject.transform.DOMove(objectPosition["sword"], UITime);
         //other
         other.gameObject.transform.DOScale(otherScale, UITime);
+    }
+
+    /// <summary>
+    /// ペルソナメニューUIを出す関数
+    /// </summary>
+    public void PersonaMenuUiAnim()
+    {
+        GameObject insObj = Instantiate(personaMenuBackGround1);
+        insObj.transform.SetParent(canvas, false);
     }
 }
